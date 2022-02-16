@@ -1,5 +1,8 @@
 Welcome to the QSoft.Registry wiki!
-
+# Introduction
+*  Support Queryable function
+*  Auto control Registry resource no control resource create and dispose
+* Support Update RegistryKey
 # Quick Start
 ```c#
 //define want to get data
