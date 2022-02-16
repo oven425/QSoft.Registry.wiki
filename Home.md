@@ -1,17 +1,25 @@
 Welcome to the QSoft.Registry wiki!
 
-# Introduction
-
-## Queryable
-quick start
+# Quick Start
 ```c#
-public InsalledApp
+//define want to get data
+public class InstalledApp
 {
-    public string Name{set;get;}
-    
+    public string DisplayName { set; get; }
+    public Version Version { set; get; }
+    public int? EstimatedSize { set; get; }
 }
-var regt_install = new RegQuery<InsalledApp>();
+//create registrykey query
+var regt = new RegQuery<InstalledApp>()
+                .useSetting(x =>
+                    {
+                        x.Hive = RegistryHive.LocalMachine;
+                        x.SubKey = @"SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall";
+                        x.View = RegistryView.Registry64;
+                    });
+//get dispalyname contains Windows
+var where = regt.Where(x => x.DisplayName.Contains("Windows"));
+//filter version
+var where_version = regt.Where(x => x.Version > new Version(1, 1, 1, 1));
 
-var where = regt_install.Where(x=>x.DisplayName!="");
 ```
-[https://github.com/oven425/QSoft.Registry/wiki/Queryable](more information)
