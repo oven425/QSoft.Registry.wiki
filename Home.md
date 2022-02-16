@@ -9,6 +9,7 @@ public class InstalledApp
     public Version Version { set; get; }
     public int? EstimatedSize { set; get; }
 }
+
 //create registrykey query
 var regt = new RegQuery<InstalledApp>()
               .useSetting(x =>
@@ -17,8 +18,10 @@ var regt = new RegQuery<InstalledApp>()
                       x.SubKey = @"SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall";
                       x.View = RegistryView.Registry64;
                   });
+
 //get dispalyname contains Windows
 var where = regt.Where(x => x.DisplayName.Contains("Windows"));
+
 //filter version
 var where_version = regt.Where(x => x.Version > new Version(1, 1, 1, 1));
 ```
