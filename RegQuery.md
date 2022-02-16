@@ -111,7 +111,7 @@ below table is search result
 | ID | Name|Version
 |:---:|:--------------|:------------------:|
 5|IPBoroadcast.exe|5.5.5.5
-5|PLC.exe|6.6.6.6
+6|PLC.exe|6.6.6.6
 
 ## Left Join three table
 ```c#
@@ -131,12 +131,39 @@ below table is search result
 
 ## Update
 ```c#
-
+regt_company.Update(x => new Company() { Address = $"{x.Name}_{x.Name}" });
 ```
+blow table is update result
+| Key | Name1|Address
+|:---:|:--------------|:------------------|
+1|One|One_One
+2|Two|Two_Two
+3|Three|Three_Three
+4|Four|Four_Four
+update use anyoumus type
+```c#
+regt_company.Where(x => x.Name == "One").Update(x => new { Address = "Test" });
+```
+blow table is update result
+| Key | Name1|Address
+|:---:|:--------------|:------------------|
+1|One|Test
+2|Two|Two_Two
+3|Three|Three_Three
+4|Four|Four_Four
 
 ## Delete
-
-
+```c#
+//remove all data
+regt_apps.RemoveAll();
+```
+```c#
+regt_apps.Where(x => x.Version != new Version(1, 1, 1, 1)).RemoveAll();
+```
+blow table is update result
+| ID | Name|Version
+|:---:|:--------------|:------------------:|
+1|Camera|1.1.1.1
 
 ## truncate
 RegistryKey no has autoincreate key, so removeall is ok
