@@ -70,3 +70,8 @@ public class InstalledApp
     public int? EstimatedSize { set; get; }
 }
 ```
+The attribute is bit complicated  
+recommand use attribute of property is string type  
+Least prone to casting mistakes  
+
+
