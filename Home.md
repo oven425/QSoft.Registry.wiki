@@ -63,8 +63,8 @@ Use attribute read write key name
 ```c#
 public class InstalledApp
 {
-	[RegSubKeyName]
-	public string Key{ set; get; }
+    [RegSubKeyName]
+    public string Key{ set; get; }
     public string DisplayName { set; get; }
     public Version Version { set; get; }
     public int? EstimatedSize { set; get; }
