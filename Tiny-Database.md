@@ -1,5 +1,5 @@
 # Tiny Database
-if you want to have tiny database, registrykey maybe is choice
+if you want to have tiny database, registrykey maybe is choice  
 build comapny has many apps example
 
 ## build mock
