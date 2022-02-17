@@ -28,4 +28,4 @@ var where = regt.Where(x => x.DisplayName.Contains("Windows"));
 //filter version
 var where_version = regt.Where(x => x.Version > new Version(1, 1, 1, 1));
 ```
-[More](https://github.com/oven425/QSoft.Registry/wiki/RegQuery)
+[More](https://github.com/oven425/QSoft.Registry/wiki)
