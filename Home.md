@@ -35,7 +35,38 @@ this is ORM for ReigistryKey, if you want to resuse exist class to query
 add attribute is good choice
 ## RegPropertyName
 Use attribute change property
-
+```c#
+public class InstalledApp
+{
+    public string DisplayName { set; get; }
+    [RegPropertyName(Name = "DisplayVersion")]
+    public Version Version { set; get; }
+    public int? EstimatedSize { set; get; }
+}
+//Version change to DisplayVersion
+```
 
 ## RegIgnore
 Use attribute ignore exist property
+```c#
+public class InstalledApp
+{
+    public string DisplayName { set; get; }
+    public Version Version { set; get; }
+    [RegIgnore]
+    public int? EstimatedSize { set; get; }
+}
+```
+
+## RegSubKeyName
+Use attribute read write key name
+```c#
+public class InstalledApp
+{
+	[RegSubKeyName]
+	public string Key{ set; get; }
+    public string DisplayName { set; get; }
+    public Version Version { set; get; }
+    public int? EstimatedSize { set; get; }
+}
+```
