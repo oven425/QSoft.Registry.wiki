@@ -1,3 +1,4 @@
+
 Welcome to the QSoft.Registry wiki!
 # Introduction
 *  Support Queryable function
@@ -9,6 +10,7 @@ Welcome to the QSoft.Registry wiki!
 public class InstalledApp
 {
     public string DisplayName { set; get; }
+    [RegPropertyName(Name = "DisplayVersion")]
     public Version Version { set; get; }
     public int? EstimatedSize { set; get; }
 }
@@ -28,4 +30,12 @@ var where = regt.Where(x => x.DisplayName.Contains("Windows"));
 //filter version
 var where_version = regt.Where(x => x.Version > new Version(1, 1, 1, 1));
 ```
-[More](https://github.com/oven425/QSoft.Registry/wiki)
+# Attributes
+this is ORM for ReigistryKey, if you want to resuse exist class to query
+add attribute is good choice
+## RegPropertyName
+Use attribute change property
+
+
+## RegIgnore
+Use attribute ignore exist property
