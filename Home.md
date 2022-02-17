@@ -74,4 +74,7 @@ The attribute is bit complicated
 recommand use attribute of property is string type  
 Least prone to casting mistakes  
 
+Insert data mode must be assigned value to  Key  
+beside type is string and no assign value , Key can auto generate guid
+
 
