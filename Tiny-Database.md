@@ -1,3 +1,4 @@
+# Tiny Database
 if you want to have tiny database, registrykey maybe is choice
 build comapny has many apps example
 
@@ -165,7 +166,7 @@ blow table is update result
 1|Camera|1.1.1.1
 
 ## truncate
-RegistryKey no has autoincreate key, so removeall is ok
+RegistryKey  has not auto increment key, so removeall is ok
 ```c#
 regt_appmapping.RemoveAll();
 ```
