@@ -28,5 +28,10 @@ var computers = Enumerable.Range(1, 10).Select(x => new Computer()
 });
 regt_computer.RemoveAll();
 regt_computer.Insert(computers);
+
+```
+
+# Where expamle
+```c#
 var sss = regt_computer.Where(x => x.Size.Width+x.Size.Height < 10);
 ```
