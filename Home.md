@@ -15,14 +15,34 @@ public class InstalledApp
     public int? EstimatedSize { set; get; }
 }
 
+//create convert
+public class Version2String : RegQueryConvert<Version>
+{
+    public override string ConvertTo(Version src)
+    {
+        return src.ToString();
+    }
+
+    public override Version ConvertBack(string dst)
+    {
+        Version version;
+        Version.TryParse(dst, out version);
+        return version;
+    }
+}
+
 //create registrykey query
-var regt = new RegQuery<InstalledApp>()
-              .useSetting(x =>
-                  {
-                      x.Hive = RegistryHive.LocalMachine;
-                      x.SubKey = @"SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall";
-                      x.View = RegistryView.Registry64;
-                  });
+var regt1 = new RegQuery<InstalledApp>()
+      .useSetting(x =>
+      {
+          x.Hive = RegistryHive.LocalMachine;
+          x.SubKey = @"SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall";
+          x.View = RegistryView.Registry64;
+      })
+      .useConverts(x=>
+      {
+            x.Add(new Version2String());
+      });
 
 //get dispalyname contains Windows
 var where = regt.Where(x => x.DisplayName.Contains("Windows"));
