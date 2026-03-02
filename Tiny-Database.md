@@ -164,7 +164,7 @@ blow table is update result
 |:---:|:--------------|:------------------:|
 1|Camera|1.1.1.1
 
-## truncate
+## Truncate
 RegistryKey  has not auto increment key, so removeall is ok
 ```c#
 regt_appmapping.RemoveAll();
